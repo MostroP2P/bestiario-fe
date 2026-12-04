@@ -543,6 +543,31 @@ body {
   color: var(--ink-muted);
 }
 
+/* The parts of a headline figure, as terms and values: a definition list,
+   so a screen reader hears each label with its count and share. */
+.b-kpi-breakdown {
+  margin: 2px 0 0;
+  display: grid;
+  gap: 3px;
+  font-size: 11.5px;
+}
+
+.b-kpi-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.b-kpi-breakdown dt {
+  color: var(--ink-muted);
+}
+
+.b-kpi-breakdown dd {
+  margin: 0;
+  font-family: var(--mono);
+  color: var(--ink);
+}
+
 /* ── lower grid ────────────────────────────────────────────────────── */
 
 .b-lower {

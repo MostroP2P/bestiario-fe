@@ -3,6 +3,7 @@ import type { Strings } from '~/i18n/strings'
 import type { Metric } from '~/nostr/documents'
 import { lookup } from '~/model/metrics'
 import type { Duration } from '~/model/timing'
+import type { BreakdownRow } from '~/components/Kpi'
 
 type Part = string | { readonly metric: Metric | undefined }
 
@@ -10,6 +11,7 @@ export type Tile = {
   readonly label: string
   readonly value: Part
   readonly sub: Part | readonly Part[]
+  readonly breakdown?: readonly BreakdownRow[]
 }
 
 /** What the headline is built from: the reading, and the figures it reads. */
@@ -39,6 +41,13 @@ export type TileInput = {
  * have no per-currency reading and are not offered one. An instance in one
  * currency is the richest cut of all, because its own document breaks its
  * orders down by currency: created, completed and open right now.
+ *
+ * On the network and instance readings, the completed tile carries what
+ * became of the other orders that closed (bestiario#106): untaken — closed
+ * from the book — and not completed — closed from a trade — each as a count
+ * and a share of the same base as the completion rate. The canceled tile
+ * says how many of its orders had too little history to be either. bestiario
+ * signs neither per currency, so no currency reading shows them.
  *
  * The network reading closes on how long a trade takes once taken (SPEC
  * 8.2): the median, qualified by its p90 and by how many trades it rests on.
@@ -109,11 +118,26 @@ export function ordersTiles(input: TileInput): readonly Tile[] {
             label: strings.ordersView.completed,
             value: { metric: lookup(orders, 'orders.completed') },
             sub: { metric: lookup(orders, 'orders.completion_rate') },
+            breakdown: [
+              {
+                label: strings.ordersView.untaken,
+                count: lookup(orders, 'orders.untaken'),
+                share: lookup(orders, 'orders.untaken_rate'),
+              },
+              {
+                label: strings.ordersView.notCompleted,
+                count: lookup(orders, 'orders.not_completed'),
+                share: lookup(orders, 'orders.not_completed_rate'),
+              },
+            ],
           },
           {
             label: strings.ordersView.canceled,
             value: { metric: lookup(orders, 'orders.canceled') },
-            sub: { metric: lookup(orders, 'orders.abandonment_rate') },
+            sub: [
+              { metric: lookup(orders, 'orders.unclassified') },
+              strings.ordersView.unclassified,
+            ],
           },
           input.instance
             ? {

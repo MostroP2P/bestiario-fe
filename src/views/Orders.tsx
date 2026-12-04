@@ -228,10 +228,20 @@ export function Orders(props: { readonly window: Span }) {
           </>
         ) : (
           tiles.map((tile) => (
-            <Kpi key={tile.label} label={tile.label} value={tile.value} sub={tile.sub} />
+            <Kpi
+              key={tile.label}
+              label={tile.label}
+              value={tile.value}
+              sub={tile.sub}
+              breakdown={tile.breakdown}
+            />
           ))
         )}
       </div>
+
+      {!filters.fiat && !loading && (
+        <p class="b-note-why b-section-note">{strings.ordersView.outcomesNote}</p>
+      )}
 
       <div class="b-lower">
         <div class="b-lower-main">
@@ -347,10 +357,6 @@ export function Orders(props: { readonly window: Span }) {
               [
                 strings.ordersView.inProgressNow,
                 lookup(orders, 'orders.in_progress_now'),
-              ],
-              [
-                strings.ordersView.abandonmentRate,
-                lookup(orders, 'orders.abandonment_rate'),
               ],
             ]}
           />

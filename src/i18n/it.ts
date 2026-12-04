@@ -72,7 +72,11 @@ export const it: Strings = {
     completed: 'Completati',
     canceled: 'Annullati',
     completionRate: 'Tasso di completamento',
-    abandonmentRate: 'Tasso di abbandono',
+    untaken: 'Non accettati',
+    notCompleted: 'Non completati',
+    unclassified: 'con troppo poco storico per classificarli',
+    outcomesNote:
+      'Non accettati: pubblicati, poi annullati o scaduti senza che nessuno li accettasse. Un accettante che si ritira rimette l’ordine nel libro, e questo non conta come accettazione. Non completati: accettati, poi annullati prima di andare a buon fine, per qualunque motivo. Entrambi sono quote di tutti gli ordini chiusi nella finestra, la stessa base del tasso di completamento: con esso e quelli non classificati formano il totale.',
     openNow: 'Aperti in questo momento',
     inProgressNow: 'In corso in questo momento',
     shareHeading: 'Acquisto e vendita',
@@ -249,7 +253,8 @@ export const it: Strings = {
   pairs: {
     ordersHeading: 'ORDINI',
     canceled: 'annullati',
-    abandonmentRate: 'tasso di abbandono',
+    untaken: 'non accettati',
+    notCompleted: 'non completati',
     ticketAvg: 'ticket medio',
     largest: 'ordine più grande',
     timeToComplete: 'mediana del tempo di completamento',

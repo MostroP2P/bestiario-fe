@@ -423,8 +423,14 @@ export function Overview(props: { readonly window: Span }) {
               rows={[
                 [strings.pairs.canceled, lookup(orders, 'orders.canceled')],
                 [
-                  strings.pairs.abandonmentRate,
-                  lookup(orders, 'orders.abandonment_rate'),
+                  strings.pairs.untaken,
+                  lookup(orders, 'orders.untaken'),
+                  lookup(orders, 'orders.untaken_rate'),
+                ],
+                [
+                  strings.pairs.notCompleted,
+                  lookup(orders, 'orders.not_completed'),
+                  lookup(orders, 'orders.not_completed_rate'),
                 ],
                 [strings.pairs.ticketAvg, lookup(volume, 'volume.ticket_avg')],
                 [strings.pairs.largest, lookup(volume, 'volume.largest')],
@@ -458,6 +464,13 @@ export function Overview(props: { readonly window: Span }) {
               ]}
             />
           </div>
+
+          {/* What untaken and not completed mean, where the reader meets
+              them in the orders pairs above: a visible note, so the terms
+              are explained to every reader and input alike. */}
+          {!loading && (
+            <p class="b-note-why b-section-note">{strings.ordersView.outcomesNote}</p>
+          )}
 
           <div class="b-notes">
             <h2 class="b-eyebrow" style={{ margin: 0 }}>

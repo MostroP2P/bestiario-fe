@@ -426,12 +426,16 @@ The one screen a reader who wants a number, not a study, can stop at.
   `index.coverage`, so a short archive reads as a short archive rather than
   as a quiet network.
 
-- The pairs panel under the currency tables: ORDERS (canceled,
-  abandonment rate, average ticket, largest order, and the median time to
-  complete, `timing.time_to_complete_p50` from the network `orders:<w>`)
-  beside DISPUTES · DEV FEES. The time to complete renders an empty sample
-  as not measured and a snapshot from before it was published as not
-  published (`tests/views/overview-timing.test.tsx`).
+- The pairs panel under the currency tables: ORDERS (canceled, untaken and
+  not completed — each as its count and its share, `orders.untaken` ·
+  `orders.untaken_rate` and `orders.not_completed` ·
+  `orders.not_completed_rate` — average ticket, largest order, and the
+  median time to complete, `timing.time_to_complete_p50` from the network
+  `orders:<w>`) beside DISPUTES · DEV FEES. The time to complete renders an
+  empty sample as not measured and a snapshot from before it was published
+  as not published (`tests/views/overview-timing.test.tsx`); so do untaken
+  and not completed, from a snapshot that predates them
+  (`tests/views/overview-outcomes.test.tsx`).
 
 - The open dispute book. Not a published figure and not governed by the
   window selector: it is read from the instances' own dispute events —
@@ -472,8 +476,24 @@ do not move.
 ### 8.2 Orders — `#/orders`
 
 `orders:<w>` plus `series:orders:<res>:<bucket>`. Created, completed,
-canceled, completion and abandonment rates, open and in-progress now, and
-the deltas. The chart is stacked completed/canceled over created.
+canceled, the completion rate, untaken and not completed orders, open and
+in-progress now, and the deltas. The chart is stacked completed/canceled
+over created.
+
+**What became of the closed orders.** bestiario splits the canceled orders
+of a window by the leg that closed them (bestiario#106): _untaken_
+(`orders.untaken`) closed from the book, with nobody taking them — a taker
+who walked away puts the order back on the book, which is not a take — and
+_not completed_ (`orders.not_completed`) were taken and closed without
+succeeding. Each has a share (`_rate`) over completed + canceled, the
+completion rate's own base. On the network and instance readings the
+completed tile lists both under its figure, each as a count and a share;
+the canceled tile names the cancellations with too little history to be
+either (`orders.unclassified`); and a note says what the terms mean. A
+snapshot from before bestiario published them renders each as not
+published, never as zero. Neither is signed per currency, so no currency
+reading shows them. The abandonment rate the publisher still signs is
+deprecated and is not shown (`tests/views/orders-outcomes.test.tsx`).
 
 **Time to complete** — how long a trade takes once it is taken — closes the
 headline of the network reading: `timing.time_to_complete_p50` as the

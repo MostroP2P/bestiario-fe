@@ -9,12 +9,19 @@ import type { Metric } from '~/nostr/documents'
 export function Pairs(props: {
   readonly heading: string
   readonly loading: boolean
-  readonly rows: readonly (readonly [string, Metric | undefined])[]
+  /**
+   * A label and its figure, and optionally a second figure that qualifies
+   * it — a count and its share — printed after it as "count · share".
+   */
+  readonly rows: readonly (
+    | readonly [string, Metric | undefined]
+    | readonly [string, Metric | undefined, Metric | undefined]
+  )[]
 }) {
   return (
     <div>
       <h2 class="b-eyebrow b-section-head">{props.heading}</h2>
-      {props.rows.map(([label, metric]) => (
+      {props.rows.map(([label, metric, ...share]) => (
         <p key={label} class="b-pair" style={{ margin: 0 }}>
           <span>{label}</span>
           {props.loading ? (
@@ -22,6 +29,12 @@ export function Pairs(props: {
           ) : (
             <span>
               <Figure metric={metric} />
+              {share.length > 0 && (
+                <>
+                  {' · '}
+                  <Figure metric={share[0]} />
+                </>
+              )}
             </span>
           )}
         </p>
