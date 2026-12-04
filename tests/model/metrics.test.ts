@@ -244,6 +244,8 @@ describe('shareOf', () => {
 
     // Assert
     expect(share?.unit).toBe('ratio')
+    // Nobody signed this quotient, only its operands.
+    expect(share?.kind).toBe('inferred')
     expect(share?.value).toBeCloseTo(365 / 7967, 12)
   })
 

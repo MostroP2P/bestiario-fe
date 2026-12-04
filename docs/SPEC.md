@@ -431,7 +431,8 @@ The one screen a reader who wants a number, not a study, can stop at.
   each as its count and its share, `orders.untaken` · `orders.untaken_rate`,
   `orders.not_completed` · `orders.not_completed_rate`, and
   `orders.unclassified` with its share of `completed + canceled` worked out
-  here, since bestiario signs no rate for it — so the three add up to the
+  here and marked inferred, since bestiario signs no rate for it — so the
+  three add up to the
   canceled count; average ticket, largest order, and the
   median time to complete, `timing.time_to_complete_p50` from the network
   `orders:<w>`) beside DISPUTES · DEV FEES. The time to complete renders an

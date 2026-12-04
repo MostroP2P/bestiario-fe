@@ -226,6 +226,12 @@ describe('Overview · untaken and not completed', () => {
     expect(valueOf(container, en.pairs.unclassified)).toContain(
       printed('ratio', 6 / CLOSED),
     )
+    // Its share is worked out here, not signed, and says so; the signed
+    // rates beside it carry no such mark.
+    const mark = (label: string) =>
+      row(container, en.pairs.ordersHeading, label)?.querySelector('.b-inferred-mark')
+    expect(mark(en.pairs.unclassified)).not.toBeNull()
+    expect(mark(en.pairs.untaken)).toBeNull()
   })
 
   test('says what untaken and not completed mean, on the overview too', async () => {
