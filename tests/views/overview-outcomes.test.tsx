@@ -215,6 +215,19 @@ describe('Overview · untaken and not completed', () => {
     )
   })
 
+  test('shows the canceled orders too little history could classify, so the rows add up', async () => {
+    // Arrange / Act
+    const { container } = render(<Overview window="30d" />)
+
+    // Assert — 101 canceled = 80 untaken + 15 not completed + 6 unclassified
+    await waitFor(() => {
+      expect(valueOf(container, en.pairs.unclassified)).toContain(printed('count', 6))
+    })
+    expect(valueOf(container, en.pairs.unclassified)).toContain(
+      printed('ratio', 6 / CLOSED),
+    )
+  })
+
   test('says what untaken and not completed mean, on the overview too', async () => {
     const { container } = render(<Overview window="30d" />)
 
@@ -233,6 +246,7 @@ describe('Overview · untaken and not completed', () => {
       expect(valueOf(container, en.pairs.untaken)).toContain(en.absence.notPublished)
     })
     expect(valueOf(container, en.pairs.untaken)).not.toContain(printed('count', 0))
+    expect(valueOf(container, en.pairs.unclassified)).toContain(en.absence.notPublished)
     expect(container.textContent).not.toContain(printed('ratio', 0.25))
   })
 })

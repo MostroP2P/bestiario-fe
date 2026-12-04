@@ -325,6 +325,7 @@ export type Strings = {
     readonly canceled: string
     readonly untaken: string
     readonly notCompleted: string
+    readonly unclassified: string
     readonly ticketAvg: string
     readonly largest: string
     /** `timing.time_to_complete_p50`, the median time. */

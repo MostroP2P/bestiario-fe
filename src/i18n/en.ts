@@ -262,6 +262,7 @@ export const en: Strings = {
     canceled: 'canceled',
     untaken: 'untaken',
     notCompleted: 'not completed',
+    unclassified: 'unclassified',
     ticketAvg: 'average ticket',
     largest: 'largest order',
     timeToComplete: 'median time to complete',

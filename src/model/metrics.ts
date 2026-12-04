@@ -21,6 +21,33 @@ export function lookup(metrics: readonly Metric[], name: string): Metric | undef
 }
 
 /**
+ * A count's share of the sum of other counts, for a figure bestiario signs
+ * as a count but not as a rate.
+ *
+ * `orders.unclassified` is the one: its share of the orders that closed is
+ * `unclassified / (completed + canceled)`, the same arithmetic bestiario does
+ * for the untaken and not-completed rates beside it. Absent when any term is
+ * absent or not a number, so a missing figure never reads as a smaller
+ * share. Null over an empty whole, as a published rate is.
+ */
+export function shareOf(
+  part: Metric | undefined,
+  whole: readonly (Metric | undefined)[],
+): Metric | undefined {
+  const counts = [part, ...whole].map((metric) => metric?.value)
+  if (!part || !counts.every((value): value is number => typeof value === 'number'))
+    return undefined
+  const [numerator = 0, ...terms] = counts
+  const total = terms.reduce((sum, value) => sum + value, 0)
+  return {
+    name: `${part.name}_rate`,
+    kind: part.kind,
+    unit: 'ratio',
+    value: total === 0 ? null : numerator / total,
+  }
+}
+
+/**
  * The dispute statuses a dispute does not leave, as the daemon names them
  * under `disputes.status.<status>` (bestiario `docs/SPEC.md` §6.7).
  */
