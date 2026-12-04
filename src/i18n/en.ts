@@ -206,7 +206,7 @@ export const en: Strings = {
 
   kpi: {
     orders: (window) => `COMPLETED ORDERS · ${window}`,
-    ordersSub: (rate, total) => `${rate} of ${total} settled`,
+    ordersSub: (rate, total) => `${rate} of ${total} closed`,
     volume: (window) => `VOLUME · ${window}`,
     volumeSub: (typical) => `median ticket ${typical}`,
     disputes: (window) => `DISPUTES · ${window}`,

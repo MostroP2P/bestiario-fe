@@ -150,3 +150,29 @@ describe('a translation is a translation', () => {
     },
   )
 })
+
+/**
+ * The completion rate's base is every order that closed in the window,
+ * completed or canceled, the same base the untaken and not-completed shares
+ * use. "Settled" or "resueltas" reads as ended well, which the canceled
+ * orders in it were not, so the line names the base the way the breakdown
+ * does.
+ */
+describe('the completion rate names its base as the orders that closed', () => {
+  const CLOSED: Record<string, RegExp> = {
+    en: /\bclosed\b/,
+    es: /\bcerradas\b/,
+    pt: /\bencerradas\b/,
+    fr: /\bclôturés\b/,
+    it: /\bchiuse\b/,
+  }
+
+  test.each(locales)('%s says closed, never settled or resolved', (tag, strings) => {
+    // Arrange / Act
+    const line = strings.kpi.ordersSub('21.4 %', '7967')
+
+    // Assert
+    expect(line).toMatch(CLOSED[tag]!)
+    expect(line).not.toMatch(/settled|resuelt|résolu|resolvid|risolt/)
+  })
+})
