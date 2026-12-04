@@ -307,6 +307,12 @@ export const fr: Strings = {
     notPublished: 'non publié',
   },
 
+  info: {
+    ticketLabel: 'Ticket médian et moyen, expliqués',
+    ticketNote:
+      'Médiane : la taille de l’échange du milieu. La moitié des ordres aboutis était plus petite, l’autre moitié plus grande. Moyenne : le volume en sats divisé par le nombre d’ordres aboutis. Quelques gros ordres tirent la moyenne vers le haut, d’où son écart avec la médiane.',
+  },
+
   inferred: {
     mark: 'inf',
     label: 'Chiffre inféré',

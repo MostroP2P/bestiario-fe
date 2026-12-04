@@ -304,6 +304,12 @@ export const it: Strings = {
     notPublished: 'non pubblicato',
   },
 
+  info: {
+    ticketLabel: 'Ticket mediano e medio, spiegati',
+    ticketNote:
+      'Mediana: la dimensione dello scambio a metà. Metà degli ordini completati era più piccola e metà più grande. Media: il volume in sats diviso per il numero di ordini completati. Pochi ordini grandi tirano la media verso l’alto, per questo supera la mediana.',
+  },
+
   inferred: {
     mark: 'inf',
     label: 'Cifra inferita',

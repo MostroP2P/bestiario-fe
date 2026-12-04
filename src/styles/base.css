@@ -727,12 +727,12 @@ body {
   font-size: 12px;
 }
 
-.b-pair span:first-child {
+.b-pair > span:first-child {
   color: var(--ink-muted);
   min-width: 0;
 }
 
-.b-pair span:last-child {
+.b-pair > span:last-child {
   font-family: var(--mono);
   font-size: 11.5px;
   white-space: nowrap;
@@ -1361,4 +1361,78 @@ body {
   color: var(--warn);
   line-height: 1.45;
   max-width: 62ch;
+}
+
+/* The "i" behind a term a reader may not know. A pointer opens it on hover
+   where the device can hover; a finger or a keyboard uses the button. */
+.b-info {
+  position: relative;
+  display: inline-block;
+}
+
+.b-info-mark {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1;
+  cursor: help;
+  vertical-align: baseline;
+}
+
+.b-info-mark:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.b-info-note {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 7px);
+  transform: translateX(-50%);
+  z-index: 5;
+  display: none;
+  width: max-content;
+  max-width: min(280px, 80vw);
+  padding: 8px 10px;
+  background: #0d1c26;
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+}
+
+.b-info[data-open='true'] .b-info-note {
+  display: block;
+}
+
+@media (hover: hover) {
+  .b-info:hover .b-info-note {
+    display: block;
+  }
+}
+
+/* A finger: no pointer to anchor to and a narrow screen, so the note sits
+   at the foot of the screen, whole, wherever the "i" is. */
+@media (hover: none) {
+  .b-info-note {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-width: none;
+    transform: none;
+    font-size: 13px;
+    z-index: 20;
+  }
 }

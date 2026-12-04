@@ -303,6 +303,12 @@ export const pt: Strings = {
     notPublished: 'não publicado',
   },
 
+  info: {
+    ticketLabel: 'Mediana e média do ticket, explicadas',
+    ticketNote:
+      'Mediana: o tamanho da negociação do meio. Metade das ordens concluídas foi menor e metade maior. Média: o volume em sats dividido pelo número de ordens concluídas. Poucas ordens grandes puxam a média para cima, por isso ela fica acima da mediana.',
+  },
+
   inferred: {
     mark: 'inf',
     label: 'Número inferido',

@@ -304,6 +304,12 @@ export const es: Strings = {
     notPublished: 'no publicado',
   },
 
+  info: {
+    ticketLabel: 'Mediana y promedio del ticket, explicados',
+    ticketNote:
+      'Mediana: el tamaño del trade del medio. La mitad de las órdenes completadas fue más chica y la otra mitad más grande. Promedio: el volumen en sats dividido por la cantidad de órdenes completadas. Unas pocas órdenes grandes tiran del promedio hacia arriba, por eso queda por encima de la mediana.',
+  },
+
   inferred: {
     mark: 'inf',
     label: 'Cifra inferida',
