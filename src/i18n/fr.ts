@@ -258,6 +258,7 @@ export const fr: Strings = {
     canceled: 'annulés',
     untaken: 'non pris',
     notCompleted: 'non aboutis',
+    unclassified: 'non classés',
     ticketAvg: 'ticket moyen',
     largest: 'ordre le plus important',
     timeToComplete: 'délai de réalisation médian',

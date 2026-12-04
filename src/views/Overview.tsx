@@ -13,7 +13,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { windowAddress, type Span } from '~/nostr/address'
-import { disputeOutcomes, fiatRows, lookup, metricsOf } from '~/model/metrics'
+import { disputeOutcomes, fiatRows, lookup, metricsOf, shareOf } from '~/model/metrics'
 import { formatMetric, formatSum } from '~/model/format'
 import { useStrings } from '~/i18n/context'
 import { payloadOf, useStore } from '~/store/useStore'
@@ -431,6 +431,16 @@ export function Overview(props: { readonly window: Span }) {
                   strings.pairs.notCompleted,
                   lookup(orders, 'orders.not_completed'),
                   lookup(orders, 'orders.not_completed_rate'),
+                ],
+                // Not signed as a rate; its share is taken over the same
+                // closed orders, so the rows under canceled add up to it.
+                [
+                  strings.pairs.unclassified,
+                  lookup(orders, 'orders.unclassified'),
+                  shareOf(lookup(orders, 'orders.unclassified'), [
+                    lookup(orders, 'orders.completed'),
+                    lookup(orders, 'orders.canceled'),
+                  ]),
                 ],
                 [strings.pairs.ticketAvg, lookup(volume, 'volume.ticket_avg')],
                 [strings.pairs.largest, lookup(volume, 'volume.largest')],

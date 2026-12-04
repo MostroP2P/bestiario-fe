@@ -7,6 +7,7 @@ import {
   indexedFamily,
   lookup,
   metricsOf,
+  shareOf,
 } from '~/model/metrics'
 import type { Envelope, Metric } from '~/nostr/documents'
 
@@ -222,5 +223,44 @@ describe('disputeOutcomes · the opened cohort, by how it ended', () => {
 
   test('is one absent term, not an empty sum, when no outcome is published', () => {
     expect(disputeOutcomes([count('disputes.opened', 80)])).toEqual([undefined])
+  })
+})
+
+describe('shareOf', () => {
+  const count = (name: string, value: number | null): Metric => ({
+    name,
+    kind: 'observed',
+    unit: 'count',
+    value,
+  })
+
+  test('divides a count by the sum of the counts it is a share of', () => {
+    // Arrange
+    const part = count('orders.unclassified', 365)
+    const whole = [count('orders.completed', 1705), count('orders.canceled', 6262)]
+
+    // Act
+    const share = shareOf(part, whole)
+
+    // Assert
+    expect(share?.unit).toBe('ratio')
+    // Nobody signed this quotient, only its operands.
+    expect(share?.kind).toBe('inferred')
+    expect(share?.value).toBeCloseTo(365 / 7967, 12)
+  })
+
+  test('is null when the whole is zero, as a published rate is', () => {
+    const share = shareOf(count('a', 0), [count('b', 0), count('c', 0)])
+
+    expect(share).toBeDefined()
+    expect(share?.value).toBeNull()
+  })
+
+  test('is absent when any term was not published, never a share of less', () => {
+    const part = count('orders.unclassified', 6)
+
+    expect(shareOf(undefined, [count('b', 1)])).toBeUndefined()
+    expect(shareOf(part, [count('b', 1), undefined])).toBeUndefined()
+    expect(shareOf(part, [count('b', null)])).toBeUndefined()
   })
 })

@@ -255,6 +255,7 @@ export const es: Strings = {
     canceled: 'canceladas',
     untaken: 'no tomadas',
     notCompleted: 'no completadas',
+    unclassified: 'sin clasificar',
     ticketAvg: 'ticket medio',
     largest: 'mayor orden',
     timeToComplete: 'mediana del tiempo hasta completar',

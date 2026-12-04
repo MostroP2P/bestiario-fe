@@ -254,6 +254,7 @@ export const pt: Strings = {
     canceled: 'canceladas',
     untaken: 'não tomadas',
     notCompleted: 'não concluídas',
+    unclassified: 'sem classificação',
     ticketAvg: 'ticket médio',
     largest: 'maior ordem',
     timeToComplete: 'mediana do tempo até concluir',

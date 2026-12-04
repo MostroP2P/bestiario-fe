@@ -255,6 +255,7 @@ export const it: Strings = {
     canceled: 'annullati',
     untaken: 'non accettati',
     notCompleted: 'non completati',
+    unclassified: 'non classificati',
     ticketAvg: 'ticket medio',
     largest: 'ordine più grande',
     timeToComplete: 'mediana del tempo di completamento',

@@ -426,15 +426,19 @@ The one screen a reader who wants a number, not a study, can stop at.
   `index.coverage`, so a short archive reads as a short archive rather than
   as a quiet network.
 
-- The pairs panel under the currency tables: ORDERS (canceled, untaken and
-  not completed — each as its count and its share, `orders.untaken` ·
-  `orders.untaken_rate` and `orders.not_completed` ·
-  `orders.not_completed_rate` — average ticket, largest order, and the
+- The pairs panel under the currency tables: ORDERS (canceled, then the
+  three groups it splits into — untaken, not completed and unclassified —
+  each as its count and its share, `orders.untaken` · `orders.untaken_rate`,
+  `orders.not_completed` · `orders.not_completed_rate`, and
+  `orders.unclassified` with its share of `completed + canceled` worked out
+  here and marked inferred, since bestiario signs no rate for it — so the
+  three add up to the
+  canceled count; average ticket, largest order, and the
   median time to complete, `timing.time_to_complete_p50` from the network
   `orders:<w>`) beside DISPUTES · DEV FEES. The time to complete renders an
   empty sample as not measured and a snapshot from before it was published
-  as not published (`tests/views/overview-timing.test.tsx`); so do untaken
-  and not completed, from a snapshot that predates them
+  as not published (`tests/views/overview-timing.test.tsx`); so do untaken,
+  not completed and unclassified, from a snapshot that predates them
   (`tests/views/overview-outcomes.test.tsx`).
 
 - The open dispute book. Not a published figure and not governed by the
