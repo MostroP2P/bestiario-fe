@@ -234,6 +234,20 @@ describe('Overview · untaken and not completed', () => {
     expect(mark(en.pairs.untaken)).toBeNull()
   })
 
+  test('explains median against average beside both ticket figures', async () => {
+    // Arrange / Act
+    const { container } = render(<Overview window="30d" />)
+
+    // Assert — one "i" under the volume tile's median, one beside the
+    // average ticket, both saying the same thing.
+    await waitFor(() => {
+      expect(
+        container.querySelectorAll(`[aria-label="${en.info.ticketLabel}"]`),
+      ).toHaveLength(2)
+    })
+    expect(container.textContent).toContain(en.info.ticketNote)
+  })
+
   test('says what untaken and not completed mean, on the overview too', async () => {
     const { container } = render(<Overview window="30d" />)
 

@@ -1,5 +1,6 @@
 import { Fragment } from 'preact'
 import { Figure } from './Figure'
+import { InfoNote } from './InfoNote'
 import type { Metric } from '~/nostr/documents'
 
 /**
@@ -18,7 +19,10 @@ import type { Metric } from '~/nostr/documents'
  * may also be a short run of both — "p90 27 m · 20 timed" — read in order
  * and spaced, so a figure inside a phrase still goes through `Figure`.
  */
-type Part = string | { readonly metric: Metric | undefined }
+type Part =
+  | string
+  | { readonly metric: Metric | undefined }
+  | { readonly note: string; readonly label: string }
 
 /**
  * One line of a tile's breakdown: what it counts, how many, and what share
@@ -32,7 +36,9 @@ export type BreakdownRow = {
 }
 
 function render(part: Part) {
-  return typeof part === 'string' ? part : <Figure metric={part.metric} />
+  if (typeof part === 'string') return part
+  if ('note' in part) return <InfoNote label={part.label} text={part.note} />
+  return <Figure metric={part.metric} />
 }
 
 export function Kpi(props: {

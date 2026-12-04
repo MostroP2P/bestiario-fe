@@ -371,9 +371,12 @@ export function Overview(props: { readonly window: Span }) {
             <Kpi
               label={strings.kpi.volume(strings.header.windows[window_])}
               value={formatMetric(lookup(volume, 'volume.sats')).text}
-              sub={strings.kpi.volumeSub(
-                formatMetric(lookup(volume, 'volume.ticket_p50')).text,
-              )}
+              sub={[
+                strings.kpi.volumeSub(
+                  formatMetric(lookup(volume, 'volume.ticket_p50')).text,
+                ),
+                { note: strings.info.ticketNote, label: strings.info.ticketLabel },
+              ]}
             />
             {/* Every figure in this row is of the chosen window. The
                   open book is about *now* and is a different question, so
@@ -420,6 +423,12 @@ export function Overview(props: { readonly window: Span }) {
             <Pairs
               heading={strings.pairs.ordersHeading}
               loading={loading}
+              notes={{
+                [strings.pairs.ticketAvg]: {
+                  label: strings.info.ticketLabel,
+                  text: strings.info.ticketNote,
+                },
+              }}
               rows={[
                 [strings.pairs.canceled, lookup(orders, 'orders.canceled')],
                 [

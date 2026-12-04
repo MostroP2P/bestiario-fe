@@ -1,4 +1,5 @@
 import { Figure } from './Figure'
+import { InfoNote } from './InfoNote'
 import { Skeleton } from './Skeleton'
 import type { Metric } from '~/nostr/documents'
 
@@ -17,13 +18,25 @@ export function Pairs(props: {
     | readonly [string, Metric | undefined]
     | readonly [string, Metric | undefined, Metric | undefined]
   )[]
+  /** An "i" beside a row's label, keyed by that label. */
+  readonly notes?: Readonly<
+    Record<string, { readonly label: string; readonly text: string }>
+  >
 }) {
   return (
     <div>
       <h2 class="b-eyebrow b-section-head">{props.heading}</h2>
       {props.rows.map(([label, metric, ...share]) => (
         <p key={label} class="b-pair" style={{ margin: 0 }}>
-          <span>{label}</span>
+          <span>
+            {label}
+            {props.notes?.[label] && (
+              <>
+                {' '}
+                <InfoNote {...props.notes[label]} />
+              </>
+            )}
+          </span>
           {props.loading ? (
             <Skeleton width="64px" height="11px" />
           ) : (

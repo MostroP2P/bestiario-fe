@@ -368,6 +368,14 @@ export type Strings = {
     readonly notPublished: string
   }
 
+  /** Notes behind an "i", for a term a reader may not know. */
+  readonly info: {
+    /** Names the "i" button beside a ticket figure. */
+    readonly ticketLabel: string
+    /** What the median ticket is, what the average is, and why they differ. */
+    readonly ticketNote: string
+  }
+
   readonly inferred: {
     readonly mark: string
     readonly label: string

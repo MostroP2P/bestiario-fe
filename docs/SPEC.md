@@ -634,6 +634,15 @@ above. The word *typical* is not used: readers took it for the average, which
 sits in the next row. No catalogue string carries a percentile code or
 *typical* in any language (`tests/i18n/catalogue.test.ts`).
 
+On the overview the median ticket (under the volume tile) and the average
+ticket (in the ORDERS pairs) sit apart, and the average is usually well
+above the median. Each carries an "i" (`InfoNote`) whose note says what the
+median is, what the average is, and why a few large orders pull the average
+up. A pointer opens it on hover. A finger or a keyboard opens and closes it
+with the button, and a touch elsewhere or Escape closes it. On a touch
+screen the note sits at the foot of the screen so it is never cut off
+(`tests/components/info-note.test.tsx`, `tests/e2e/info-note.spec.ts`).
+
 ---
 
 ## 10. Stack
