@@ -73,7 +73,11 @@ export const fr: Strings = {
     completed: 'Aboutis',
     canceled: 'Annulés',
     completionRate: "Taux d'aboutissement",
-    abandonmentRate: "Taux d'abandon",
+    untaken: 'Non prises',
+    notCompleted: 'Non conclues',
+    unclassified: 'sans assez d’historique pour être classées',
+    outcomesNote:
+      'Non prises : publiées, puis annulées ou expirées sans que personne ne les prenne. Un preneur qui se retire remet l’ordre dans le carnet, et cela ne compte pas comme une prise. Non conclues : prises, puis annulées avant d’aboutir, quelle qu’en soit la raison. Les deux sont des parts de tous les ordres clos dans la fenêtre, la même base que le taux d’aboutissement : avec lui et les non classés, elles forment le total.',
     openNow: 'Ouverts en ce moment',
     inProgressNow: 'En cours en ce moment',
     shareHeading: 'Achat et vente',
@@ -252,7 +256,8 @@ export const fr: Strings = {
   pairs: {
     ordersHeading: 'ORDRES',
     canceled: 'annulés',
-    abandonmentRate: 'taux d’abandon',
+    untaken: 'non prises',
+    notCompleted: 'non conclues',
     ticketAvg: 'ticket moyen',
     largest: 'ordre le plus important',
     timeToComplete: 'délai de réalisation médian',

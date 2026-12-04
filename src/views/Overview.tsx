@@ -423,8 +423,14 @@ export function Overview(props: { readonly window: Span }) {
               rows={[
                 [strings.pairs.canceled, lookup(orders, 'orders.canceled')],
                 [
-                  strings.pairs.abandonmentRate,
-                  lookup(orders, 'orders.abandonment_rate'),
+                  strings.pairs.untaken,
+                  lookup(orders, 'orders.untaken'),
+                  lookup(orders, 'orders.untaken_rate'),
+                ],
+                [
+                  strings.pairs.notCompleted,
+                  lookup(orders, 'orders.not_completed'),
+                  lookup(orders, 'orders.not_completed_rate'),
                 ],
                 [strings.pairs.ticketAvg, lookup(volume, 'volume.ticket_avg')],
                 [strings.pairs.largest, lookup(volume, 'volume.largest')],

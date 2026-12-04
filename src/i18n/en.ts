@@ -78,7 +78,11 @@ export const en: Strings = {
     completed: 'Completed',
     canceled: 'Canceled',
     completionRate: 'Completion rate',
-    abandonmentRate: 'Abandonment rate',
+    untaken: 'Untaken',
+    notCompleted: 'Not completed',
+    unclassified: 'with too little history to classify',
+    outcomesNote:
+      'Untaken: published, then canceled or expired with nobody taking it. A taker who walks away puts the order back on the book, and that does not count as a take. Not completed: taken, then canceled before it succeeded, whatever the reason. Both are shares of every order that closed in the window, the same base as the completion rate, so with it and the unclassified they make up the whole.',
     openNow: 'Open right now',
     inProgressNow: 'In progress right now',
     shareHeading: 'Buying and selling',
@@ -256,7 +260,8 @@ export const en: Strings = {
   pairs: {
     ordersHeading: 'ORDERS',
     canceled: 'canceled',
-    abandonmentRate: 'abandonment rate',
+    untaken: 'untaken',
+    notCompleted: 'not completed',
     ticketAvg: 'average ticket',
     largest: 'largest order',
     timeToComplete: 'median time to complete',

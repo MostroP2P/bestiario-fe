@@ -20,6 +20,17 @@ import type { Metric } from '~/nostr/documents'
  */
 type Part = string | { readonly metric: Metric | undefined }
 
+/**
+ * One line of a tile's breakdown: what it counts, how many, and what share
+ * of the whole that is. Both are figures and go through `Figure`, so a
+ * snapshot that never published them reads as absence on both.
+ */
+export type BreakdownRow = {
+  readonly label: string
+  readonly count: Metric | undefined
+  readonly share: Metric | undefined
+}
+
 function render(part: Part) {
   return typeof part === 'string' ? part : <Figure metric={part.metric} />
 }
@@ -28,6 +39,8 @@ export function Kpi(props: {
   readonly label: string
   readonly value: Part
   readonly sub: Part | readonly Part[]
+  /** Parts of the figure, listed under it as terms and their values. */
+  readonly breakdown?: readonly BreakdownRow[] | undefined
 }) {
   const sub: readonly Part[] = Array.isArray(props.sub) ? props.sub : [props.sub as Part]
   return (
@@ -42,6 +55,18 @@ export function Kpi(props: {
           </Fragment>
         ))}
       </small>
+      {props.breakdown && props.breakdown.length > 0 && (
+        <dl class="b-kpi-breakdown">
+          {props.breakdown.map((row) => (
+            <div key={row.label}>
+              <dt>{row.label}</dt>
+              <dd>
+                <Figure metric={row.count} /> · <Figure metric={row.share} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   )
 }

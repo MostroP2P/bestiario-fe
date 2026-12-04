@@ -72,7 +72,11 @@ export const es: Strings = {
     completed: 'Completadas',
     canceled: 'Canceladas',
     completionRate: 'Tasa de completado',
-    abandonmentRate: 'Tasa de abandono',
+    untaken: 'No tomadas',
+    notCompleted: 'No completadas',
+    unclassified: 'con muy poco historial para clasificarlas',
+    outcomesNote:
+      'No tomadas: publicadas y luego canceladas o expiradas sin que nadie las tomara. Un tomador que se retira devuelve la orden al libro, y eso no cuenta como toma. No completadas: tomadas y luego canceladas antes de concretarse, por el motivo que sea. Ambas son proporciones de todas las órdenes que cerraron en la ventana, la misma base que la tasa de completado, así que junto con ella y las no clasificadas suman el total.',
     openNow: 'Abiertas ahora mismo',
     inProgressNow: 'En curso ahora mismo',
     shareHeading: 'Compra y venta',
@@ -249,7 +253,8 @@ export const es: Strings = {
   pairs: {
     ordersHeading: 'ÓRDENES',
     canceled: 'canceladas',
-    abandonmentRate: 'tasa de abandono',
+    untaken: 'no tomadas',
+    notCompleted: 'no completadas',
     ticketAvg: 'ticket medio',
     largest: 'mayor orden',
     timeToComplete: 'mediana del tiempo hasta completar',

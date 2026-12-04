@@ -131,7 +131,14 @@ export type Strings = {
     readonly completed: string
     readonly canceled: string
     readonly completionRate: string
-    readonly abandonmentRate: string
+    /** Orders that closed from the book, with nobody taking them. */
+    readonly untaken: string
+    /** Orders that were taken and closed without succeeding. */
+    readonly notCompleted: string
+    /** Follows a count: the canceled orders with no history to classify. */
+    readonly unclassified: string
+    /** What untaken and not completed mean, and what they are shares of. */
+    readonly outcomesNote: string
     readonly openNow: string
     readonly inProgressNow: string
     readonly shareHeading: string
@@ -316,7 +323,8 @@ export type Strings = {
   readonly pairs: {
     readonly ordersHeading: string
     readonly canceled: string
-    readonly abandonmentRate: string
+    readonly untaken: string
+    readonly notCompleted: string
     readonly ticketAvg: string
     readonly largest: string
     /** `timing.time_to_complete_p50`, the median time. */

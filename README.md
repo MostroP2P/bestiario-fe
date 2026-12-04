@@ -41,8 +41,9 @@ the whole archive):
 - **The map.** What the network is trading now: one line per order in
   course, or completed in the last hour, from the country its ISO
   4217 code names to the Mostro instance running it.
-- **Orders**: created, completed, canceled, completion and abandonment rates,
-  and how many are open or in progress right now.
+- **Orders**: created, completed, canceled, the completion rate, how many
+  orders went untaken and how many were taken but not completed, and how
+  many are open or in progress right now.
 - **Volume**: total sats, ticket average and percentiles, the largest order,
   and a row per currency — thirteen of them on the current archive — with its
   own volume, order count and ticket distribution.
