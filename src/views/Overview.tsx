@@ -465,6 +465,13 @@ export function Overview(props: { readonly window: Span }) {
             />
           </div>
 
+          {/* What untaken and not completed mean, where the reader meets
+              them in the orders pairs above: a visible note, so the terms
+              are explained to every reader and input alike. */}
+          {!loading && (
+            <p class="b-note-why b-section-note">{strings.ordersView.outcomesNote}</p>
+          )}
+
           <div class="b-notes">
             <h2 class="b-eyebrow" style={{ margin: 0 }}>
               {strings.notMeasurable.heading}

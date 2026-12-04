@@ -215,6 +215,15 @@ describe('Overview · untaken and not completed', () => {
     )
   })
 
+  test('says what untaken and not completed mean, on the overview too', async () => {
+    const { container } = render(<Overview window="30d" />)
+
+    await waitFor(() => {
+      expect(valueOf(container, en.pairs.untaken)).toContain(printed('count', 80))
+    })
+    expect(container.textContent).toContain(en.ordersView.outcomesNote)
+  })
+
   test('renders a snapshot that predates the breakdown as not published, and drops the abandonment rate', async () => {
     // Arrange / Act
     const { container } = render(<Overview window="24h" />)
