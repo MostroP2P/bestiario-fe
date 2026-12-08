@@ -33,12 +33,11 @@ export const METADATA_KIND = 0
 /**
  * Where to read from, in the order they are dialled.
  *
- * The first two are the daemon's own, so they are where the statistics are.
- * The rest belong to the people running and building Mostro, and they are
- * here for redundancy: today they carry the instances' own events — the
- * orders behind the map and the disputes behind the book — and they will
- * carry the documents too the day the daemon publishes there. Until then
- * each is a read that costs a connection and withholds nothing.
+ * They are the daemon's own `[nostr].relays`, so they are where the
+ * statistics are, and every instance it indexes publishes its own events —
+ * the orders behind the map and the disputes behind the book — on at least
+ * one of them. nos.lol was dropped: no instance needs it, and a relay listed
+ * here is one the page shows.
  *
  * That is the only way a relay can be wrong here. A relay may keep an event
  * from this client; it can never forge one. Every document is verified
@@ -48,7 +47,6 @@ export const METADATA_KIND = 0
  */
 export const DEFAULT_RELAYS: readonly string[] = [
   'wss://relay.mostro.network',
-  'wss://nos.lol',
   'wss://mostro-p2p.tech',
   'wss://relay.shadowbip.com',
 ]

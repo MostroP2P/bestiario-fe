@@ -99,16 +99,16 @@ test named in §12.
 |---|---|
 | Publisher pubkey | a single hex key, configured at build time (below) |
 | Event kind | `30666` (addressable, PUB §2) |
-| Read relays | `wss://relay.mostro.network`, `wss://nos.lol`, `wss://mostro-p2p.tech` |
+| Read relays | `wss://relay.mostro.network`, `wss://mostro-p2p.tech`, `wss://relay.shadowbip.com` |
 
-The first two are the daemon's `[nostr].relays`; `[publish].relays` is unset,
-so publication goes to the same two, and they are where the documents are.
-The third is a Mostro developer's relay and is read-only redundancy: it
-carries the instances' own events — kind 38383 behind the map, 38386 behind
-the dispute book — and no `30666` until the daemon publishes there too. A
-relay that holds nothing withholds nothing: this client takes the newest
-verified document per address across every relay that answers, so a third
-relay can only add.
+The three are the daemon's `[nostr].relays`; `[publish].relays` is unset,
+so publication goes to the same three, and they are where the documents are.
+Every indexed instance also publishes its own events — kind 38383 behind the
+map, 38386 behind the dispute book — on at least one of them. A relay that
+holds nothing withholds nothing: this client takes the newest verified
+document per address across every relay that answers, so a relay can only
+add. `wss://nos.lol` is not read: no instance needs it, and every relay read
+here is listed on the page.
 
 **The publisher key is a variable, not a constant of the protocol.** It is the
 key bestiario signs with, and it can be rotated; the pair of values that must
