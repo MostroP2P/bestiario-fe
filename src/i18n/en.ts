@@ -311,6 +311,12 @@ export const en: Strings = {
     notPublished: 'not published',
   },
 
+  info: {
+    ticketLabel: 'Median and average ticket, explained',
+    ticketNote:
+      'Median: the size of the trade in the middle. Half of the completed orders were smaller and half larger. Average: the sats volume divided by the number of completed orders. A few large orders pull the average up, so it sits above the median.',
+  },
+
   inferred: {
     mark: 'inf',
     label: 'Inferred figure',
